@@ -18,8 +18,8 @@ enum ShouldLocalTransferUseTransferCode: string
     public function badge()
     {
         return match ($this) {
-            self::No => 'badge bg-success-subtle text-success fs-12 p-1',
-            self::Yes => 'badge bg-danger-subtle text-danger fs-12 p-1',
+            self::No => 'badge bg-danger-subtle text-danger fs-12 p-1',
+            self::Yes => 'badge bg-success-subtle text-success fs-12 p-1',
         };
     }
 }

@@ -1,5 +1,27 @@
 @extends('dashboard.user.layouts.app')
 @section('content')
+    <style>
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 0.95rem;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row span {
+            color: #6c757d;
+        }
+
+        .summary-row strong {
+            font-weight: 600;
+        }
+    </style>
+
     <div class="page-container">
 
         <div class="page-title-head d-flex align-items-sm-center flex-sm-row flex-column gap-2">
@@ -13,114 +35,147 @@
         </div>
 
         <div class="row">
-            <div class="col-lg-12">
-                <div class="card">
-                    <div class="card-header border-bottom d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0"><i class="bi bi-receipt"></i> Transfer Details</h5>
-                        <span class="{{ $transfer->status->badge() }}">
+            <div class="col-lg-10 mx-auto">
+                <div class="card border-0 shadow-lg rounded-4">
+
+                    <!-- Header -->
+                    <div
+                        class="card-header bg-white border-bottom py-4 px-5 d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="mb-1 fw-semibold">Transaction Details</h5>
+                            <small class="text-muted">
+                                Reference ID: {{ $transfer->reference_id }}
+                            </small>
+                        </div>
+
+                        <span class="{{ $transfer->status->badge() }} px-3 py-2">
                             {{ $transfer->status->label() }}
                         </span>
                     </div>
-                    <div class="card-body p-4">
 
-                        <!-- Transfer Info -->
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <strong>Transaction ID:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->reference_id }}</p>
+                    <div class="card-body p-5">
+
+                        <!-- Transaction Summary -->
+                        <div class="mb-5">
+                            <h6 class="text-uppercase text-muted fw-semibold mb-3">
+                                Transaction Information
+                            </h6>
+
+                            <div class="summary-row">
+                                <span>Transaction Date</span>
+                                <strong>{{ formatDateTime($transfer->created_at) }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Date:</strong>
-                                <p class="mb-0 text-muted">{{ formatDateTime($transfer->created_at) }}
-                                </p>
+
+                            <div class="summary-row">
+                                <span>Transfer Type</span>
+                                <strong>{{ $transfer->transfer_type->fullLabel() }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Transfer Type:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->transfer_type->fullLabel() }}
-                                </p>
-                            </div>
-                            <div class="col-md-6">
-                                <strong>Currency:</strong>
-                                <p class="mb-0 text-muted">{{ currency($transfer->user->currency, 'code') }}</p>
+
+                            <div class="summary-row">
+                                <span>Currency</span>
+                                <strong>{{ currency($transfer->user->currency, 'code') }}</strong>
                             </div>
                         </div>
 
-                        <!-- Beneficiary Info -->
-                        <h6 class="fw-bold mb-3"><i class="bi bi-person-circle"></i> Beneficiary Information
-                        </h6>
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <strong>Beneficiary Name:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->recipient_name }}</p>
+                        <!-- Beneficiary Information -->
+                        <div class="mb-5">
+                            <h6 class="text-uppercase text-muted fw-semibold mb-3">
+                                Beneficiary Information
+                            </h6>
+
+                            <div class="summary-row">
+                                <span>Beneficiary Name</span>
+                                <strong>{{ $transfer->recipient_name }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Account Number:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->recipient_account_number }}</p>
+
+                            <div class="summary-row">
+                                <span>Account Number</span>
+                                <strong>{{ $transfer->recipient_account_number }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Bank Name:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->recipient_bank }}</p>
+
+                            <div class="summary-row">
+                                <span>Bank Name</span>
+                                <strong>{{ $transfer->recipient_bank }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Account Type:</strong>
-                                <p class="mb-0 text-muted">{{ $transfer->recipient_account_type }}</p>
+
+                            <div class="summary-row">
+                                <span>Account Type</span>
+                                <strong>{{ $transfer->recipient_account_type }}</strong>
                             </div>
+
                             @if ($transfer->recipient_routing_number)
-                                <div class="col-md-6">
-                                    <strong>Routing Number:</strong>
-                                    <p class="mb-0 text-muted">{{ $transfer->recipient_routing_number }}</p>
+                                <div class="summary-row">
+                                    <span>Routing Number</span>
+                                    <strong>{{ $transfer->recipient_routing_number }}</strong>
                                 </div>
                             @endif
+
                             @if ($transfer->recipient_swift_code)
-                                <div class="col-md-6">
-                                    <strong>SWIFT Code:</strong>
-                                    <p class="mb-0 text-muted">{{ $transfer->recipient_swift_code }}</p>
+                                <div class="summary-row">
+                                    <span>SWIFT Code</span>
+                                    <strong>{{ $transfer->recipient_swift_code }}</strong>
                                 </div>
                             @endif
+
                             @if ($transfer->recipient_iban_code)
-                                <div class="col-md-6">
-                                    <strong>IBAN Number:</strong>
-                                    <p class="mb-0 text-muted">{{ $transfer->recipient_iban_code }}</p>
+                                <div class="summary-row">
+                                    <span>IBAN</span>
+                                    <strong>{{ $transfer->recipient_iban_code }}</strong>
                                 </div>
                             @endif
                         </div>
 
-                        <!-- Transaction Amounts -->
-                        <h6 class="fw-bold mb-3"><i class="bi bi-cash-stack"></i> Transaction Amount</h6>
-                        <div class="row g-3 mb-4">
-                            <div class="col-md-6">
-                                <strong>Amount Sent:</strong>
-                                <p class="mb-0 fw-bold">
+                        <!-- Amount Section -->
+                        <div class="bg-light rounded-3 p-4 mb-5">
+                            <h6 class="text-uppercase text-muted fw-semibold mb-3">
+                                Amount Details
+                            </h6>
+
+                            <div class="summary-row">
+                                <span>Amount Sent</span>
+                                <strong class="fs-5">
                                     {{ currency($transfer->user->currency) }}{{ formatAmount($transfer->amount) }}
-                                </p>
+                                </strong>
                             </div>
-                            {{-- <div class="col-md-6">
-                                <strong>Transfer Fee:</strong>
-                                <p class="mb-0 text-muted">
-                                    {{ currency($transfer->user->currency) }}{{ formatAmount($transfer->fee) }}
-                                </p>
+
+                            {{-- Optional Fee Section --}}
+
+                            {{-- <div class="summary-row">
+                                <span>Transfer Fee</span>
+                                <strong>{{ currency($transfer->user->currency) }}{{ formatAmount($transfer->fee) }}</strong>
                             </div>
-                            <div class="col-md-6">
-                                <strong>Total Deducted:</strong>
-                                <p class="mb-0 fw-bold">
+
+                            <div class="summary-row">
+                                <span>Total Deducted</span>
+                                <strong class="fs-5">
                                     {{ currency($transfer->user->currency) }}{{ formatAmount($transfer->amount + $transfer->fee) }}
-                                </p>
+                                </strong>
                             </div> --}}
+
                         </div>
 
                         <!-- Description -->
-                        <h6 class="fw-bold mb-3"><i class="bi bi-info-circle"></i> Description</h6>
-                        <p class="mb-4 text-muted">{{ $transfer->description ?? 'No description provided' }}
-                        </p>
+                        <div class="mb-5">
+                            <h6 class="text-uppercase text-muted fw-semibold mb-3">
+                                Transaction Note
+                            </h6>
+                            <p class="text-muted mb-0">
+                                {{ $transfer->description ?? 'No description provided.' }}
+                            </p>
+                        </div>
 
-                        <!-- Action Buttons -->
-                        <div class="d-flex justify-content-between">
-                            <a href="{{ route('user.transfer.index') }}" class="btn btn-outline-secondary rounded-pill">
-                                <i class="bi bi-arrow-left me-1"></i> Back to Transfers
+                        <!-- Footer Action -->
+                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                            <a href="{{ route('user.transfer.index') }}" class="btn btn-outline-secondary px-4">
+                                Back to Transfers
                             </a>
-                            {{-- <button onclick="window.print()" class="btn btn-dark rounded-pill">
-                                <i class="bi bi-printer me-1"></i> Print Receipt
+
+                            {{-- Optional print --}}
+
+                            {{-- <button onclick="window.print()" class="btn btn-dark px-4">
+                                Print Receipt
                             </button> --}}
+
                         </div>
 
                     </div>

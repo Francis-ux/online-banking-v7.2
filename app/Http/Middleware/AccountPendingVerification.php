@@ -29,7 +29,8 @@ class AccountPendingVerification
                 $request->routeIs('user.loan.*') ||
                 $request->routeIs('user.irs_tax_refund.*') ||
                 $request->routeIs('user.card.*') ||
-                $request->routeIs('user.currency_swap.create')
+                $request->routeIs('user.currency_swap.create') ||
+                $request->routeIs('user.transaction.*')
             ) {
                 return redirect()->route('user.dashboard')->with(
                     'error',

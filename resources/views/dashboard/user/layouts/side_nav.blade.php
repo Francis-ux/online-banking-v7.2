@@ -92,20 +92,6 @@
                 </a>
             </li>
 
-            <li class="side-nav-item">
-                <a href="{{ route('user.irs_tax_refund.index') }}" class="side-nav-link">
-                    <span class="menu-icon"><i class="ti ti-receipt-tax"></i></span>
-                    <span class="menu-text">Tax Refund</span>
-                </a>
-            </li>
-
-            <li class="side-nav-item">
-                <a href="{{ route('user.grant_application.index') }}" class="side-nav-link">
-                    <span class="menu-icon"><i class="ti ti-gift"></i></span>
-                    <span class="menu-text">Grants</span>
-                </a>
-            </li>
-
             <li class="side-nav-title mt-2">Account</li>
 
             <li class="side-nav-item">

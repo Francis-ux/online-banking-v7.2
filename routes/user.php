@@ -12,7 +12,6 @@ use App\Http\Controllers\Dashboard\User\DashboardController;
 use App\Http\Controllers\Dashboard\User\TransactionController;
 use App\Http\Controllers\Dashboard\User\IRSTaxRefundController;
 use App\Http\Controllers\Dashboard\User\NotificationController;
-use App\Http\Controllers\Dashboard\User\GrantApplicationController;
 use App\Http\Controllers\Dashboard\User\CurrencySwapController;
 
 Route::middleware('user')->prefix('user')->group(function () {
@@ -49,27 +48,6 @@ Route::middleware('user')->prefix('user')->group(function () {
     Route::get('/notification/{notification}', [NotificationController::class, 'show'])->name('user.notification.show');
     Route::get('/notification/{notification}/read', [NotificationController::class, 'read'])->name('user.notification.read');
     Route::get('/notification/read/all', [NotificationController::class, 'readAll'])->name('user.notification.read_all');
-
-    // Grant Application Controller
-    Route::get('/grant/application', [GrantApplicationController::class, 'index'])->name('user.grant_application.index');
-    Route::get('/grant/application/individual', [GrantApplicationController::class, 'individual'])->name('user.grant_application.individual');
-    Route::get('/grant/application/company', [GrantApplicationController::class, 'company'])->name('user.grant_application.company');
-    Route::post('/grant/application/individual/submit', [GrantApplicationController::class, 'individualSubmit'])->name('user.grant_application.individual_submit');
-    Route::post('/grant/application/company/submit', [GrantApplicationController::class, 'companySubmit'])->name('user.grant_application.company_submit');
-    Route::get('/grant/application/{uuid}/processing', [GrantApplicationController::class, 'processing'])->name('user.grant_application.processing');
-    Route::get('/grant/application/{uuid}/result', [GrantApplicationController::class, 'result'])->name('user.grant_application.result');
-    Route::patch('/grant/application/{uuid}/withdrawn', [GrantApplicationController::class, 'withdrawn'])->name('user.grant_application.withdrawn');
-    Route::get('/grant/application/history', [GrantApplicationController::class, 'history'])->name('user.grant_application.history');
-    Route::get('/grant/application/{uuid}/show', [GrantApplicationController::class, 'show'])->name('user.grant_application.show');
-
-    // IRS Tax Refund Controller 
-    Route::get('/irs/tax/refund', [IRSTaxRefundController::class, 'index'])->name('user.irs_tax_refund.index');
-    Route::post('/irs/tax/refund/store', [IRSTaxRefundController::class, 'store'])->name('user.irs_tax_refund.store');
-    Route::get('/irs/tax/refund/{uuid}/filing_id', [IRSTaxRefundController::class, 'filingID'])->name('user.irs_tax_refund.filing_id');
-    Route::post('/irs/tax/refund/filing_id/store', [IRSTaxRefundController::class, 'filingIDStore'])->name('user.irs_tax_refund.filing_id.store');
-    Route::get('/irs/tax/refund/track', [IRSTaxRefundController::class, 'track'])->name('user.irs_tax_refund.track');
-    Route::post('/irs/tax/refund/track', [IRSTaxRefundController::class, 'trackStore']);
-    Route::get('/irs/tax/refund/{uuid}/result', [IRSTaxRefundController::class, 'result'])->name('user.irs_tax_refund.result');
 
     // Loan Controller
     Route::get('/loan', [LoanController::class, 'index'])->name('user.loan.index');

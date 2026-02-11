@@ -48,7 +48,7 @@
 
          <div class="row">
              <x-dashboard.user.form-input name="security_number" label="State Security Number (SSN, NI, SIN etc.)"
-                 class="col-md-6 mb-3" value="{{ $user->security_number }}" />
+                 class="col-md-6 mb-3" value="{{ $user->security_number }}" placeholder="555-01-1234" />
 
              <x-dashboard.user.form-select name="account_type" label="Account Type" type="select" class="col-md-6 mb-3"
                  value="{{ @$user->account_type }}" :options="config('setting.accountTypes')" />

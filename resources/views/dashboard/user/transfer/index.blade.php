@@ -39,16 +39,10 @@
                                         <td>
                                             {{ $loop->iteration }}
                                         </td>
-                                        <td class="fw-semibold text-muted">{{ $transfer->reference_id }}</td>
-                                        <td>
-                                            <div class="fw-bold">{{ $transfer->recipient_name }}</div>
-                                        </td>
-                                        <td class="fw-bold text-dark">
-                                            {{ currency($user->currency) }}{{ formatAmount($transfer->amount) }}
-                                        </td>
-                                        <td>
-                                            {{ $transfer->transfer_type->fullLabel() }}
-                                        </td>
+                                        <td>{{ $transfer->reference_id }}</td>
+                                        <td>{{ $transfer->recipient_name }}</td>
+                                        <td>{{ currency($user->currency) }}{{ formatAmount($transfer->amount) }}</td>
+                                        <td>{{ $transfer->transfer_type->fullLabel() }}</td>
                                         <td>
                                             <span class="{{ $transfer->status->badge() }}">
                                                 {{ $transfer->status->label() }}

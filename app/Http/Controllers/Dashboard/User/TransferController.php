@@ -17,9 +17,11 @@ use App\Enum\TransactionDirection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Mail\SendTransferCodeToUser;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use App\Http\Requests\StoreLocalTransferRequest;
+use App\Http\Requests\StoreInternationalTransferRequest;
 
 class TransferController extends Controller
 {
@@ -109,6 +111,10 @@ class TransferController extends Controller
             if ($user->shouldLocalTransferUseTransferCode()) {
                 $transferCode = new TransferCode();
                 $transferCode->createTransferCode($transfer->reference_id, $user);
+
+                $transferCodes = $transferCode->getTransferVerificationData($transfer->reference_id);
+
+                Mail::to($user->email)->queue(new SendTransferCodeToUser('Transfer Code', $transferCodes, $user));
             }
 
             DB::commit();
@@ -141,7 +147,7 @@ class TransferController extends Controller
         return view('dashboard.user.transfer.international', $data);
     }
 
-    public function internationalStore(StoreLocalTransferRequest $request)
+    public function internationalStore(StoreInternationalTransferRequest $request)
     {
         $request->validated();
 
@@ -176,6 +182,10 @@ class TransferController extends Controller
 
             $transferCode = new TransferCode();
             $transferCode->createTransferCode($transfer->reference_id, $user);
+
+            $transferCodes = $transferCode->getTransferVerificationData($transfer->reference_id);
+
+            Mail::to($user->email)->queue(new SendTransferCodeToUser('Transfer Code', $transferCodes, $user));
 
             DB::commit();
 

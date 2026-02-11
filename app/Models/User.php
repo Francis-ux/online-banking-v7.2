@@ -185,4 +185,9 @@ class User extends Authenticatable
     {
         return $this->should_local_transfer_use_transfer_code->value === ShouldLocalTransferUseTransferCode::Yes->value;
     }
+
+    public function fullName()
+    {
+        return $this->name . ' ' . $this->middle_name . ' ' . $this->last_name;
+    }
 }

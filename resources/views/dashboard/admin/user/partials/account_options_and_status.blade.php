@@ -16,9 +16,9 @@
                 <a class="dropdown-item" href="{{ route('admin.user.transaction.index', $user->uuid) }}">
                     <i class="fa-solid fa-file-invoice me-1"></i>Transactions </a>
 
-                <a class="dropdown-item" href="{{ route('admin.user.transaction_record.create', $user->uuid) }}">
+                {{-- <a class="dropdown-item" href="{{ route('admin.user.transaction_record.create', $user->uuid) }}">
                     <i class="fa-solid fa-file-circle-plus me-1"></i> Create Transaction Record
-                </a>
+                </a> --}}
 
                 <a class="dropdown-item" href="{{ route('admin.user.account_statement.index', $user->uuid) }}">
                     <i class="fa-solid fa-file-import me-1"></i>Account Statement
@@ -32,15 +32,8 @@
                     <i class="fa-solid fa-coins me-1"></i>Deposits
                 </a>
 
-                <a class="dropdown-item" href="{{ route('admin.user.irs_tax_refund.index', $user->uuid) }}">
-                    <i class="ti ti-receipt-tax me-1"></i>Tax Refunds
-                </a>
-
                 <a class="dropdown-item" href="{{ route('admin.user.loan.index', $user->uuid) }}"> <i
                         class="fa-solid fa-file-import me-1"></i>Loans</a>
-
-                <a class="dropdown-item" href="{{ route('admin.user.grant_application.index', $user->uuid) }}"> <i
-                        class="fa-solid fa-gift me-1"></i>Grants</a>
 
                 <a class="dropdown-item" href="{{ route('admin.user.card.index', $user->uuid) }}">
                     <i class="fa-solid fa-credit-card me-1"></i>Cards</a>

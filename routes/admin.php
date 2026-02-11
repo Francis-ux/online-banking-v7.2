@@ -11,14 +11,11 @@ use App\Http\Controllers\Dashboard\Admin\DashboardController;
 use App\Http\Controllers\Dashboard\Admin\UserDepositController;
 use App\Http\Controllers\Dashboard\Admin\UserSupportController;
 use App\Http\Controllers\Dashboard\Admin\UserTransferController;
-use App\Http\Controllers\Dashboard\Admin\GrantCategoryController;
 use App\Http\Controllers\Dashboard\Admin\UserTransactionController;
 use App\Http\Controllers\Dashboard\Admin\UserAccountStateController;
-use App\Http\Controllers\Dashboard\Admin\UserIRSTaxRefundController;
 use App\Http\Controllers\Dashboard\Admin\UserNotificationController;
 use App\Http\Controllers\Dashboard\Admin\VerificationCodeController;
 use App\Http\Controllers\Dashboard\Admin\UserAccountStatementController;
-use App\Http\Controllers\Dashboard\Admin\UserGrantApplicationController;
 use App\Http\Controllers\Dashboard\Admin\UserTransactionRecordController;
 
 Route::middleware('admin')->prefix('admin')->group(function () {
@@ -76,29 +73,6 @@ Route::middleware('admin')->prefix('admin')->group(function () {
         'update' => 'admin.wallet.update',
         'destroy' => 'admin.wallet.delete',
     ]);
-
-    // Grant Category Controller
-    Route::resource('grant_category', GrantCategoryController::class)->names([
-        'index' => 'admin.grant_category.index',
-        'create' => 'admin.grant_category.create',
-        'store' => 'admin.grant_category.store',
-        'show' => 'admin.grant_category.show',
-        'edit' => 'admin.grant_category.edit',
-        'update' => 'admin.grant_category.update',
-        'destroy' => 'admin.grant_category.delete',
-    ]);
-
-    // User Grant Application Controller
-    Route::get('/user/{user}/grant_application', [UserGrantApplicationController::class, 'index'])->name('admin.user.grant_application.index');
-    Route::get('/user/{user}/grant_application/{grantApplication}', [UserGrantApplicationController::class, 'show'])->name('admin.user.grant_application.show');
-    Route::patch('/user/{user}/grant_application/{grantApplication}/update', [UserGrantApplicationController::class, 'update'])->name('admin.user.grant_application.update');
-    Route::delete('/user/{user}/grant_application/{grantApplication}/delete', [UserGrantApplicationController::class, 'delete'])->name('admin.user.grant_application.delete');
-
-    // User IRS Tax Refund Controller
-    Route::get('/user/{user}/irs_tax_refund', [UserIRSTaxRefundController::class, 'index'])->name('admin.user.irs_tax_refund.index');
-    Route::get('/user/{user}/irs_tax_refund/{irsTaxRefund}', [UserIRSTaxRefundController::class, 'show'])->name('admin.user.irs_tax_refund.show');
-    Route::patch('/user/{user}/irs_tax_refund/{irsTaxRefund}/update', [UserIRSTaxRefundController::class, 'update'])->name('admin.user.irs_tax_refund.update');
-    Route::delete('/user/{user}/irs_tax_refund/{irsTaxRefund}/delete', [UserIRSTaxRefundController::class, 'delete'])->name('admin.user.irs_tax_refund.delete');
 
     // User Loan Controller
     Route::get('/user/{user}/loan', [UserLoanController::class, 'index'])->name('admin.user.loan.index');

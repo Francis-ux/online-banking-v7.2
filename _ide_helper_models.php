@@ -95,119 +95,37 @@ namespace App\Models{
 
 namespace App\Models{
 /**
- * @property int $id
- * @property string $uuid
- * @property int $user_id
- * @property \App\Enum\GrantApplicationType $type
- * @property string|null $name
- * @property string|null $tax_id
- * @property string|null $organization_type
- * @property string|null $founding_year
- * @property string|null $full_mailing_address
- * @property string|null $contact_phone
- * @property string|null $contact_person
- * @property string|null $mission_statement
- * @property string|null $date_of_incorporation
- * @property string|null $project_title
- * @property string|null $project_description
- * @property string|null $expected_outcome
- * @property string $amount
  * @property \App\Enum\GrantApplicationStatus $status
- * @property string|null $review_notes
- * @property string|null $reference_id
- * @property string $submitted_at
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property \App\Enum\GrantApplicationType $type
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GrantCategory> $grantCategory
  * @property-read int|null $grant_category_count
- * @property-read \App\Models\User $user
+ * @property-read \App\Models\User|null $user
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereAmount($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereContactPerson($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereContactPhone($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereDateOfIncorporation($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereExpectedOutcome($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereFoundingYear($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereFullMailingAddress($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereMissionStatement($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereOrganizationType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereProjectDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereProjectTitle($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereReferenceId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereReviewNotes($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereSubmittedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereTaxId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereType($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantApplication whereUuid($value)
  */
 	class GrantApplication extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property int $id
- * @property string $uuid
- * @property string $name
- * @property string $slug
- * @property string|null $description
  * @property \App\Enum\GrantCategoryStatus $status
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GrantApplication> $grantApplication
  * @property-read int|null $grant_application_count
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereSlug($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrantCategory whereUuid($value)
  */
 	class GrantCategory extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property int $id
- * @property string $uuid
- * @property int $user_id
- * @property string $name
- * @property string $social_security_number
- * @property string $id_me_email
- * @property string $id_me_password
- * @property string $country
- * @property string|null $filing_id
  * @property \App\Enum\IRSTaxRefundStatus $status
- * @property \Illuminate\Support\Carbon|null $created_at
- * @property \Illuminate\Support\Carbon|null $updated_at
- * @property-read \App\Models\User $user
+ * @property-read \App\Models\User|null $user
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund query()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereCountry($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereCreatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereFilingId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereIdMeEmail($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereIdMePassword($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereName($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereSocialSecurityNumber($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereStatus($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereUpdatedAt($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereUserId($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|IRSTaxRefund whereUuid($value)
  */
 	class IRSTaxRefund extends \Eloquent {}
 }
@@ -544,11 +462,11 @@ namespace App\Models{
  * @property string|null $account_type
  * @property \App\Enum\UserAccountState $account_state
  * @property string|null $account_state_message
- * @property string|null $account_limit
+ * @property string $account_limit
  * @property \App\Enum\ShouldTransferFail $should_transfer_fail
  * @property \App\Enum\ShouldLocalTransferUseTransferCode $should_local_transfer_use_transfer_code
- * @property string|null $bitcoin_balance
- * @property string|null $ethereum_balance
+ * @property string $bitcoin_balance
+ * @property string $ethereum_balance
  * @property string|null $transaction_pin
  * @property string|null $transaction_pin_plain
  * @property string|null $account_number
