@@ -97,6 +97,11 @@ class UserTransactionController extends Controller
                     break;
             }
 
+            $transactionAt = \Carbon\Carbon::createFromFormat(
+                'Y-m-d H:i',
+                $validated['transaction_date'] . ' ' . $validated['transaction_time']
+            )->seconds(0); // optional but explicit
+
             $transaction = Transaction::create([
                 'uuid' => str()->uuid(),
                 'user_id' => $user->id,
@@ -106,18 +111,18 @@ class UserTransactionController extends Controller
                     ?? ucfirst($validated['direction']) . " of " . currency($user->currency) . formatAmount($validated['amount']) . " via " . ucfirst($validated['type']),
                 'amount' => $validated['amount'],
                 'current_balance' => $user->account_balance,
-                'transaction_at' => $validated['transaction_at'],
+                'transaction_at' => $transactionAt,
                 'reference_id' => generateReferenceId(),
                 'status' => TransactionStatus::Completed->value
             ]);
 
             $message = match ($validated['direction']) {
                 'credit' => "Your account has been credited with " . currency($user->currency) . formatAmount($validated['amount']) .
-                    " for {$validated['type']} on " . formatDateTime($validated['transaction_at']) .
+                    " for {$validated['type']} on " . formatDateTime($transactionAt) .
                     ". Your new balance is " . currency($user->currency) . formatAmount($user->account_balance) . ".",
 
                 'debit' => "Your account has been debited with " . currency($user->currency) . formatAmount($validated['amount']) .
-                    " for {$validated['type']} on " . formatDateTime($validated['transaction_at']) .
+                    " for {$validated['type']} on " . formatDateTime($transactionAt) .
                     ". Your new balance is " . currency($user->currency) . formatAmount($user->account_balance) . ".",
             };
 

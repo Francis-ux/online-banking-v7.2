@@ -8,7 +8,7 @@
                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
              </div>
              <div class="modal-body">
-                 <form id="updateForm" action="{{ route('admin.user.update', $user->uuid) }}" method="post"
+                 <form action="{{ route('admin.user.update', $user->uuid) }}" method="post"
                      enctype="multipart/form-data">
                      @csrf
                      @method('PUT')
@@ -91,8 +91,7 @@
                              :options="['Yes', 'No']" />
 
                          <x-dashboard.user.form-select name="should_local_transfer_use_transfer_code"
-                             label="Should Local Transfer Use Transfer Code" type="select"
-                             class="col-md-6 mb-3"
+                             label="Should Local Transfer Use Transfer Code" type="select" class="col-md-6 mb-3"
                              value="{{ old('should_local_transfer_use_transfer_code', $user->should_local_transfer_use_transfer_code) }}"
                              :options="['Yes', 'No']" />
 
@@ -127,17 +126,18 @@
 
                          <x-dashboard.user.form-input name="password" label="Password" type="password"
                              id="new_user_password" class="col-md-6 mb-3" />
+
+                         <x-dashboard.admin.form-input name="created_at" label="Created At" type="date"
+                             class="col-md-6 mb-3" value="{{ $user->created_at?->format('Y-m-d') }}" />
                      </div>
 
                      <div id="updateMessage"></div>
 
                      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
 
-                     <x-dashboard.admin.form-button name="Update" />
+                     <x-dashboard.admin.form-button />
                  </form>
              </div>
          </div><!-- /.modal-content -->
      </div><!-- /.modal-dialog -->
  </div><!-- /.modal -->
-
- @include('dashboard.admin.user.partials.script')

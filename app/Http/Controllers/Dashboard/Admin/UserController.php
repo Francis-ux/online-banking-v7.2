@@ -86,7 +86,7 @@ class UserController extends Controller
 
             DB::commit();
 
-            return response()->json(['message' => 'User updated successfully']);
+            return redirect()->back()->with('success', 'User updated successfully');
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());

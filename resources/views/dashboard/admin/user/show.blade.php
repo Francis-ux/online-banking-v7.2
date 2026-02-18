@@ -58,6 +58,9 @@
                         <dt class="col-sm-3">Date of Birth:</dt>
                         <dd class="col-sm-9">{{ formatDate($user->dob) ?? 'N/A' }}</dd>
 
+                        <dt class="col-sm-3">Created At:</dt>
+                        <dd class="col-sm-9">{{ formatDate($user->created_at) ?? 'N/A' }}</dd>
+
                         <dt class="col-sm-3">Gender:</dt>
                         <dd class="col-sm-9">{{ $user->gender ?? 'N/A' }}</dd>
 
@@ -174,11 +177,11 @@
                     </dl>
 
                     <!-- Large modal -->
-                    <button type="button" class="btn btn-soft-primary mb-3" data-bs-toggle="modal"
-                        data-bs-target="#bs-example-modal-lg"> <i class="ti ti-edit me-1"></i> Edit User</button>
+                    <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal"
+                        data-bs-target="#bs-example-modal-lg"> <i class="ti ti-edit me-1"></i> Edit</button>
 
-                    <x-dashboard.user.back-button href="{{ route('admin.user.index') }}" name="Back to Users" />
-
+                    <a href="{{ route('admin.user.index') }}" class="btn btn-secondary mb-3"> <i
+                            class="ti ti-arrow-left me-1"></i> Back</a>
                 </x-dashboard.admin.card>
             </div>
             <!-- end col -->
@@ -186,5 +189,5 @@
         <!-- end row -->
 
     </div>
-    @include('dashboard.admin.user.partials.user_edit_modal')
+    @include('dashboard.admin.user.partials.edit_user_modal')
 @endsection

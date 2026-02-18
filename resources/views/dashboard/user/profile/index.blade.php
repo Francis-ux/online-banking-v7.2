@@ -204,7 +204,7 @@
                                 <p class="text-muted mb-1">Address</p>
                                 <p class="fs-15 fw-medium mb-3">{{ $user->address }}</p>
                                 <p class="text-muted mb-1">Register Date</p>
-                                <p class="fs-15 fw-medium mb-0">{{ formatDateTime($user->created_at) }}</p>
+                                <p class="fs-15 fw-medium mb-0">{{ formatDate($user->created_at) }}</p>
                             </div>
                         </div>
                         <hr class="my-3">

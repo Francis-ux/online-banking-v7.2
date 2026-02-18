@@ -17,7 +17,7 @@
 
             <div class="col-lg-12">
                 <x-dashboard.available_balance :user="$user" />
-                
+
                 <div class="card">
                     <div class="card-header border-bottom">
                         <h5 class="card-title mb-0">
@@ -57,7 +57,7 @@
                                 </div>
 
                                 <!-- Direction -->
-                                <div class="col-md-6 mb-3">
+                                <div class="col-md-12 mb-3">
                                     <label for="direction" class="form-label">Transaction Direction</label>
                                     <select id="direction" name="direction"
                                         class="form-select @error('direction') is-invalid @enderror">
@@ -75,12 +75,26 @@
 
                                 <!-- Date -->
                                 <div class="col-md-6 mb-3">
-                                    <label for="transaction_at" class="form-label">Transaction Date</label>
-                                    <input type="datetime-local"
-                                        class="form-control @error('transaction_at') is-invalid @enderror"
-                                        id="transaction_at" name="transaction_at"
-                                        value="{{ old('transaction_at', now()->format('Y-m-d H:i:s')) }}">
-                                    @error('transaction_at')
+                                    <label for="transaction_date" class="form-label">Transaction Date</label>
+                                    <input type="date"
+                                        class="form-control @error('transaction_date') is-invalid @enderror"
+                                        id="transaction_date" name="transaction_date"
+                                        value="{{ old('transaction_date', isset($transaction) ? $transaction->transaction_at?->format('Y-m-d') : now()->format('Y-m-d')) }}">
+
+                                    @error('transaction_date')
+                                        <span class="invalid-feedback">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <!-- Time -->
+                                <div class="col-md-6 mb-3">
+                                    <label for="transaction_time" class="form-label">Transaction Time</label>
+                                    <input type="time"
+                                        class="form-control @error('transaction_time') is-invalid @enderror"
+                                        id="transaction_time" name="transaction_time"
+                                        value="{{ old('transaction_time', isset($transaction) ? $transaction->transaction_at?->format('H:i') : now()->format('H:i')) }}">
+
+                                    @error('transaction_time')
                                         <span class="invalid-feedback">{{ $message }}</span>
                                     @enderror
                                 </div>
