@@ -30,9 +30,6 @@
                         <a href="{{ route('admin.user.show', $user->uuid) }}" class="btn btn-warning  btn-sm m-1">
                             <i class="ti ti-eye me-1">
                             </i>View </a>
-                        <a href="{{ route('admin.user.edit', $user->uuid) }}" class="btn btn-primary  btn-sm m-1">
-                            <i class="ti ti-edit me-1">
-                            </i>Edit </a>
                         <form action="{{ route('admin.user.delete', $user->uuid) }}" method="POST">
                             @csrf
                             @method('DELETE')
