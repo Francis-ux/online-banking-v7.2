@@ -84,6 +84,16 @@
                         </div>
 
                         <div class="mb-3">
+                            <label class="form-label">Registration Token *</label>
+                            <input type="text" name="registration_token"
+                                class="form-control @error('registration_token') is-invalid @enderror" placeholder="ABC-123"
+                                value="{{ old('registration_token') }}" required>
+                            @error('registration_token')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
                             <label class="form-label">Country *</label>
                             <select name="country" class="form-select @error('country') is-invalid @enderror" required>
                                 <option value="">Select Country</option>

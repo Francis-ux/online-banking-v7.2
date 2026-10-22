@@ -29,10 +29,11 @@ class RegisteredUserControllerStoreRequest extends FormRequest
             'username' => ['required', 'string', 'max:255', 'unique:users'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'phone' => ['required', 'string', 'max:20'],
+            'registration_token' => ['required', 'string', 'in:SBC-26', 'max:255'],
             'country' => ['required', 'string', 'max:255'],
             'currency' => ['required', 'string', 'max:255'],
             'account_type' => ['required', 'string', 'max:255'],
-            'transaction_pin' => ['required', 'numeric','digits:4'],
+            'transaction_pin' => ['required', 'numeric', 'digits:4'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ];
     }
